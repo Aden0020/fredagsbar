@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    command: uv run --no-sync api.py
+    environment:
+      HOST: 0.0.0.0
+    ports:
+      - "5001:5001"
+
+  frontend:
+    build: .
+    command: uv run --no-sync streamlit run app.py --server.address=0.0.0.0 --server.port=8501
+    environment:
+      API_URL: http://api:5001
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
